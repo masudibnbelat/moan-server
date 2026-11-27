@@ -1,0 +1,17 @@
+# Rust build output — never commit, this is the big folder
+/target
+
+# rustfmt backup files
+**/*.rs.bk
+
+# Windows debug symbols
+*.pdb
+
+# Local env file (secrets, local PORT, etc.)
+.env
+
+# Editor + OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

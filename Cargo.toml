@@ -1,0 +1,22 @@
+[package]
+name = "moan-relay-axum"
+version = "1.0.0"
+edition = "2021"
+description = "Moan Screen Stream + Camera Live relay — Rust + Axum port of server.js"
+license = "MIT"
+
+[dependencies]
+# Pinned to the exact series the task asked for. `cargo build` writes
+# Cargo.lock, which is the true exact pin — commit it.
+# The `ws` feature gates axum::extract::ws (WebSocketUpgrade,
+# Message, WebSocket) — without it the import does not exist.
+axum = { version = "=0.7.5", features = ["ws"] }
+tokio = { version = "=1", features = ["full"] }
+serde = { version = "=1.0", features = ["derive"] }
+serde_json = "=1.0"
+rand = "=0.8.5"
+# Only for StreamExt::next() / SinkExt::send() on the split socket.
+# Axum itself already depends on futures-util, so this adds no new
+# code to the build. The `sink` feature gates SinkExt — without
+# it the import does not exist.
+futures-util = { version = "=0.3", features = ["sink"] }

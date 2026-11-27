@@ -1,0 +1,10 @@
+# Render Blueprint — one free Web Service running the Docker image.
+# Deploy: push this repo to GitHub, then in Render: New -> Blueprint,
+# pick the repo. Render sets PORT itself; /health is the health check.
+services:
+  - type: web
+    name: moan-relay
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
